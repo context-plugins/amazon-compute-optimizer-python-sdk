@@ -1,0 +1,24 @@
+from enum import Enum
+from typing import Annotated, TypeAlias
+
+from ...core import open_enum_validator
+
+
+class StatusCode(str, Enum):
+    """The status code for Compute Optimizer's integration with an external metrics provider."""
+
+    NO_EXTERNAL_METRIC_SET = "NO_EXTERNAL_METRIC_SET"
+    INTEGRATION_SUCCESS = "INTEGRATION_SUCCESS"
+    DATADOG_INTEGRATION_ERROR = "DATADOG_INTEGRATION_ERROR"
+    DYNATRACE_INTEGRATION_ERROR = "DYNATRACE_INTEGRATION_ERROR"
+    NEWRELIC_INTEGRATION_ERROR = "NEWRELIC_INTEGRATION_ERROR"
+    INSTANA_INTEGRATION_ERROR = "INSTANA_INTEGRATION_ERROR"
+    INSUFFICIENT_DATADOG_METRICS = "INSUFFICIENT_DATADOG_METRICS"
+    INSUFFICIENT_DYNATRACE_METRICS = "INSUFFICIENT_DYNATRACE_METRICS"
+    INSUFFICIENT_NEWRELIC_METRICS = "INSUFFICIENT_NEWRELIC_METRICS"
+    INSUFFICIENT_INSTANA_METRICS = "INSUFFICIENT_INSTANA_METRICS"
+
+    __str__ = str.__str__
+
+
+StatusCodeOrStr: TypeAlias = Annotated[StatusCode | str, open_enum_validator(StatusCode)]
